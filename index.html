@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGifts | Premium Curated Gift Store & Custom Experiences</title>
+  <meta name="description" content="Discover hand-packaged bespoke gift boxes, luxury wellness sets, and premium artisanal gift items. Build your own customized gift box online.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- --- TOAST NOTIFICATIONS --- -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- --- NAVIGATION HEADER --- -->
+  <header id="site-header" class="site-header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <!-- SVG Gift Box Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+          <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35-.54-.81-1.45-1.35-2.5-1.35-1.66 0-3 1.34-3 3 0 .35.07.69.18 1h-2.18c-1.1 0-2 .9-2 2v2c0 .55.45 1 1 1h1v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V11h1c.55 0 1-.45 1-1V8c0-1.1-.9-2-2-2zM15 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-6 1c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zM5 8h14v2H5V8zm12 12H7V11h10v9z"/>
+        </svg>
+        AuraGifts
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#products" class="nav-link">Pre-curated</a>
+        <a href="#builder" class="nav-link">Custom Builder</a>
+        <a href="#story" class="nav-link">Our Craft</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Elegant Search bar -->
+        <div class="search-bar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="var(--primary-color)" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" placeholder="Search gifts..." aria-label="Search">
+        </div>
+
+        <!-- Take Quiz Action -->
+        <button class="btn btn-outline-gold" id="btn-open-quiz" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+          Gift Finder Quiz
+        </button>
+
+        <!-- Cart Button -->
+        <button class="header-btn cart-btn" id="btn-open-cart" aria-label="Open cart drawer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count" id="cart-counter">0</span>
+        </button>
+
+        <!-- Mobile Toggler -->
+        <button class="header-btn mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- HERO SECTION --- -->
+  <section class="hero">
+    <div class="hero-bg-accent"></div>
+    <div class="hero-container">
+      <div class="hero-content reveal">
+        <span class="sub-title">Art of Giving, Refined</span>
+        <h1 class="heading-lg">Bespoke Gift Boxes <br><span class="accent-text">Curated with Joy</span></h1>
+        <p class="hero-description">
+          Celebrate life's meaningful moments with hand-packaged, luxurious gift experiences. Sustainably sourced artisanal items, packed to perfection.
+        </p>
+        <div class="hero-actions">
+          <a href="#builder" class="btn btn-primary">Build Your Box</a>
+          <a href="#products" class="btn btn-secondary">Explore Pre-Curated</a>
+        </div>
+
+        <!-- Quick Finder Widget -->
+        <div class="quick-finder reveal reveal-delay-1">
+          <div class="finder-field custom-dropdown" id="dropdown-recipient">
+            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">Gifting For</span>
+            <div class="dropdown-trigger">
+              <span class="selected-value" data-value="anyone">Someone Special</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="dropdown-options">
+              <div class="dropdown-option selected" data-value="anyone">Someone Special</div>
+              <div class="dropdown-option" data-value="her">For Her</div>
+              <div class="dropdown-option" data-value="him">For Him</div>
+              <div class="dropdown-option" data-value="corporate">Colleagues & Clients</div>
+            </div>
+          </div>
+
+          <div class="finder-field custom-dropdown" id="dropdown-occasion">
+            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">The Occasion</span>
+            <div class="dropdown-trigger">
+              <span class="selected-value" data-value="any">Any Occasion</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="dropdown-options">
+              <div class="dropdown-option selected" data-value="any">Any Occasion</div>
+              <div class="dropdown-option" data-value="birthday">Birthday</div>
+              <div class="dropdown-option" data-value="anniversary">Anniversary</div>
+              <div class="dropdown-option" data-value="thank-you">Appreciation</div>
+            </div>
+          </div>
+
+          <div class="finder-field custom-dropdown" id="dropdown-vibe">
+            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">Recipient's Vibe</span>
+            <div class="dropdown-trigger">
+              <span class="selected-value" data-value="any">Relaxed & Organic</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="dropdown-options">
+              <div class="dropdown-option selected" data-value="any">Relaxed & Organic</div>
+              <div class="dropdown-option" data-value="wellness">Spa & Wellness</div>
+              <div class="dropdown-option" data-value="gourmet">Coffee & Treats</div>
+              <div class="dropdown-option" data-value="stationery">Stationery & Desk</div>
+            </div>
+          </div>
+
+          <button class="btn-find" id="btn-quick-find" aria-label="Find Match">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper reveal reveal-delay-2">
+        <div class="hero-circle-backdrop"></div>
+        <img src="assets/hero.png" alt="Exquisite open gift box wellness treats" class="hero-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- --- CURATED COLLECTIONS GRID --- -->
+  <section id="collections" class="section-padding container">
+    <div class="section-header reveal">
+      <span class="sub-title">Hand-picked Collections</span>
+      <h2 class="heading-md">Gifts Tailored for Every Vibe</h2>
+      <p>Browse our curated bundles designed to delight, comfort, and inspire. Each item is hand-selected from responsible artisans.</p>
+    </div>
+
+    <div class="collections-grid">
+      <!-- Wellness Card -->
+      <div class="collection-card reveal reveal-delay-1" data-category="wellness">
+        <div class="collection-img-container">
+          <img src="assets/wellness.png" alt="Lavender wellness bath salts and essentials">
+        </div>
+        <div class="collection-overlay">
+          <span class="collection-subtitle">Spa & Relaxation</span>
+          <h3 class="collection-title">Soothe & Restore</h3>
+          <button class="collection-btn">
+            Explore Set
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gourmet Card -->
+      <div class="collection-card reveal reveal-delay-2" data-category="gourmet">
+        <div class="collection-img-container">
+          <img src="assets/gourmet.png" alt="Rich gourmet chocolate bars and dark coffee bag">
+        </div>
+        <div class="collection-overlay">
+          <span class="collection-subtitle">Coffee & Delicacies</span>
+          <h3 class="collection-title">Gourmet Taste</h3>
+          <button class="collection-btn">
+            Explore Set
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corporate Card -->
+      <div class="collection-card reveal reveal-delay-3" data-category="corporate">
+        <div class="collection-img-container">
+          <img src="assets/corporate.png" alt="Black notebook notebook and gold accents">
+        </div>
+        <div class="collection-overlay">
+          <span class="collection-subtitle">Executive Styling</span>
+          <h3 class="collection-title">Corporate Elegance</h3>
+          <button class="collection-btn">
+            Explore Set
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Builder Card -->
+      <div class="collection-card reveal reveal-delay-1" onclick="document.getElementById('builder').scrollIntoView();">
+        <div class="collection-img-container">
+          <img src="assets/packaging.png" alt="Hands ribboning green textured gift box">
+        </div>
+        <div class="collection-overlay">
+          <span class="collection-subtitle">Bespoke Experience</span>
+          <h3 class="collection-title">Build Custom Box</h3>
+          <button class="collection-btn">
+            Start Builder
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- FEATURED PRE-CURATED PRODUCTS GRID --- -->
+  <section id="products" class="section-padding bg-sand-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="sub-title">Pre-curated Gift Boxes</span>
+        <h2 class="heading-md">Thoughtfully Crafted Sets</h2>
+        <p>Short on time? Choose from our customer favorites, hand-packed with coordinate wrappers, floral cards, and artisanal treats.</p>
+      </div>
+
+      <div class="products-grid" id="featured-products-grid">
+        <!-- Products will be injected dynamically via JavaScript to keep it clean and interactive -->
+      </div>
+    </div>
+  </section>
+
+  <!-- --- THE "BUILD A GIFT BOX" EXPERIENCE --- -->
+  <section id="builder" class="section-padding container">
+    <div class="section-header reveal">
+      <span class="sub-title">Bespoke Customizer</span>
+      <h2 class="heading-md">Build Your Own Custom Gift Box</h2>
+      <p>Follow our elegant four-step process to pack a completely personalized box. Select your box color, choose soft interior padding, fill it with luxurious treats, and pick a custom card.</p>
+    </div>
+
+    <div class="builder-layout">
+      <!-- Sticky Visualizer Left -->
+      <div class="builder-canvas-sticky reveal">
+        <div class="builder-visualizer">
+          <div class="visualizer-stage">
+            <div class="box-3d-model lid-on" id="box-3d-model">
+              <div class="box-lid-visual"></div>
+              <div class="box-filling-inside" id="box-filling-inside"></div>
+              <div class="box-items-container" id="box-items-container">
+                <!-- Selected items will float here as small thumbnails -->
+              </div>
+            </div>
+          </div>
+          
+          <div class="visualizer-caption">
+            <h4 id="box-label">Classic Kraft Box</h4>
+            <p id="builder-step-status">Select Box Style (Step 1 of 4)</p>
+          </div>
+
+          <div class="builder-summary-card">
+            <div>
+              <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85;">Current Total</div>
+              <div class="builder-summary-price" id="builder-subtotal">₹15.00</div>
+            </div>
+            <button class="btn btn-outline-gold" id="btn-add-custom-box" disabled>
+              Add Box to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Options Form Right -->
+      <div class="builder-steps-container reveal reveal-delay-1">
+        <!-- Progress Steps -->
+        <div class="step-indicator">
+          <div class="step-node active" data-step="1">1<span>Box Style</span></div>
+          <div class="step-node" data-step="2">2<span>Filling</span></div>
+          <div class="step-node" data-step="3">3<span>Items</span></div>
+          <div class="step-node" data-step="4">4<span>Card</span></div>
+        </div>
+
+        <!-- STEP 1: Choose Box Style -->
+        <div class="step-content active" id="builder-step-1">
+          <h3 class="step-title">Step 1: Choose Box Style</h3>
+          <p class="step-desc">Pick the perfect casing to set the visual tone. Crafted from sustainably harvested materials.</p>
+          
+          <div class="options-grid">
+            <div class="option-select-card selected" data-value="kraft" data-price="15.00" data-name="Classic Kraft Box">
+              <div class="option-card-visual" style="background-color: #d8b78f;"></div>
+              <div class="option-card-name">Classic Kraft</div>
+              <div class="option-card-price">₹15.00</div>
+            </div>
+            <div class="option-select-card" data-value="gold" data-price="20.00" data-name="Luxe Gold Box">
+              <div class="option-card-visual" style="background: linear-gradient(135deg, #dfc6a3 0%, #c5a880 100%);"></div>
+              <div class="option-card-name">Luxe Gold</div>
+              <div class="option-card-price">₹20.00</div>
+            </div>
+            <div class="option-select-card" data-value="black" data-price="20.00" data-name="Midnight Black Box">
+              <div class="option-card-visual" style="background-color: #1a201c;"></div>
+              <div class="option-card-name">Midnight Black</div>
+              <div class="option-card-price">₹20.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Choose Fillings -->
+        <div class="step-content" id="builder-step-2">
+          <h3 class="step-title">Step 2: Interior Presentation</h3>
+          <p class="step-desc">Select premium padding to secure the gifts. Each option includes dried flower accent sprays.</p>
+          
+          <div class="options-grid">
+            <div class="option-select-card selected" data-value="wood" data-price="2.00" data-name="Natural Wood Wool">
+              <div class="option-card-visual" style="background-color: #f7e6d0; opacity: 0.85;"></div>
+              <div class="option-card-name">Wood Wool</div>
+              <div class="option-card-price">₹2.00</div>
+            </div>
+            <div class="option-select-card" data-value="shred" data-price="3.00" data-name="Emerald Paper Shred">
+              <div class="option-card-visual" style="background: repeating-linear-gradient(-45deg, #c5a880 0px, #0d3b2e 3px);"></div>
+              <div class="option-card-name">Paper Shred</div>
+              <div class="option-card-price">₹3.00</div>
+            </div>
+            <div class="option-select-card" data-value="velvet" data-price="8.00" data-name="Velvet Cushioning">
+              <div class="option-card-visual" style="background-color: #440a17;"></div>
+              <div class="option-card-name">Velvet Cushion</div>
+              <div class="option-card-price">₹8.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Add Items -->
+        <div class="step-content" id="builder-step-3">
+          <h3 class="step-title">Step 3: Pack Artisanal Items</h3>
+          <p class="step-desc">Pick between 2 and 6 handpicked items to place inside your box. Prices update automatically.</p>
+          
+          <div class="builder-items-grid" id="builder-items-grid-container">
+            <!-- Items injected dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 4: Choose Greeting Card -->
+        <div class="step-content" id="builder-step-4">
+          <h3 class="step-title">Step 4: Select Greeting Card</h3>
+          <p class="step-desc">We will hand-write your custom message onto the card design of your choice. Card selection is free!</p>
+          
+          <div class="options-grid">
+            <div class="option-select-card selected" data-value="thanks" data-price="0.00" data-name="Thank You Greeting Card">
+              <div class="option-card-visual" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-sand); font-size: 0.75rem; font-weight: 700; color: var(--primary-color);">THANKS</div>
+              <div class="option-card-name">Warm Thanks</div>
+              <div class="option-card-price">Free</div>
+            </div>
+            <div class="option-select-card" data-value="birthday" data-price="0.00" data-name="Happy Birthday Greeting Card">
+              <div class="option-card-visual" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-sand); font-size: 0.75rem; font-weight: 700; color: var(--primary-color);">BDAY</div>
+              <div class="option-card-name">Happy Birthday</div>
+              <div class="option-card-price">Free</div>
+            </div>
+            <div class="option-select-card" data-value="love" data-price="0.00" data-name="With Love Greeting Card">
+              <div class="option-card-visual" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-sand); font-size: 0.75rem; font-weight: 700; color: var(--primary-color);">LOVE</div>
+              <div class="option-card-name">With Love</div>
+              <div class="option-card-price">Free</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <label for="builder-card-msg" style="display: block; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">Handwritten Message</label>
+            <textarea id="builder-card-msg" rows="3" placeholder="Write your warm message here..." style="width: 100%; padding: 1rem; border: 1px solid var(--border-gold); border-radius: var(--border-radius-md); font-size: 0.95rem; resize: none; background-color: var(--bg-cream); border-color: var(--accent-color);"></textarea>
+          </div>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="step-navigation">
+          <button class="btn btn-secondary" id="btn-builder-prev" disabled>Back</button>
+          <button class="btn btn-primary" id="btn-builder-next">Continue</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- STORY & CRAFTSMANSHIP --- -->
+  <section id="story" class="section-padding bg-sand-section">
+    <div class="container story-layout">
+      <div class="story-images reveal">
+        <img src="assets/hero.png" alt="Curated items displayed elegantly" class="story-img-main">
+        <img src="assets/packaging.png" alt="Ribboned forest green package box close-up" class="story-img-badge">
+      </div>
+      
+      <div class="story-content reveal reveal-delay-1">
+        <span class="sub-title">Our Craftsmanship</span>
+        <h2 class="heading-md">Packaging is <br><span class="accent-text">Half the Present</span></h2>
+        <p class="story-para">
+          We believe the anticipation of opening a gift should be as beautiful as the gift itself. Every AuraGifts order is individually packaged by our wrapping stylists in deep forest green paper boxes, cushioned with premium wood wool, sprinkled with lavender buds, and hand-finished with gold champagne silk ribbons.
+        </p>
+        <p class="story-para">
+          We work closely with family-owned small workshops and organic farms around the world to ensure your gifts are not only beautiful but sustainably and responsibly sourced.
+        </p>
+
+        <div class="story-features">
+          <div class="story-feature-item">
+            <div class="story-feature-icon">✓</div>
+            <div>
+              <h4 class="story-feature-title">Eco-friendly Elements</h4>
+              <p class="story-feature-desc">All packing components are biodegradable and sourced from certified forests.</p>
+            </div>
+          </div>
+          <div class="story-feature-item">
+            <div class="story-feature-icon">✓</div>
+            <div>
+              <h4 class="story-feature-title">Support Artisans</h4>
+              <p class="story-feature-desc">Over 85% of our box fillings are handmade by independent local crafters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- TESTIMONIALS & EDITORIAL GRID --- -->
+  <section id="testimonials" class="section-padding container">
+    <div class="section-header reveal">
+      <span class="sub-title">Shared Joys</span>
+      <h2 class="heading-md">What Our Gifting Community Says</h2>
+      <p>Read about the smiles, tears, and happiness our boxes have brought to corporate tables, homes, and cozy celebrations.</p>
+    </div>
+
+    <div class="testimonials-slider-container reveal">
+      <div class="testimonials-track" id="testimonials-track">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-slide">
+          <div>
+            <div class="testimonial-rating">★★★★★</div>
+            <p class="testimonial-text">"My sister cried tears of joy when she received the wellness basket! The packaging was absolutely spectacular, smelling gently of dried lavender. 10/10 will buy again."</p>
+          </div>
+          <div class="testimonial-user">
+            <img src="assets/wellness.png" alt="Sarah J" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">Sarah Jenkins</h4>
+              <span class="testimonial-role">Personal Gifter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-slide">
+          <div>
+            <div class="testimonial-rating">★★★★★</div>
+            <p class="testimonial-text">"We ordered 50 Custom Boxes for our year-end executive tokens. The custom branded notebooks and brass pens were beautiful. AuraGifts managed all shipment logistics flawlessly."</p>
+          </div>
+          <div class="testimonial-user">
+            <img src="assets/corporate.png" alt="David K" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">David Kovic</h4>
+              <span class="testimonial-role">HR Director, Apex Group</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-slide">
+          <div>
+            <div class="testimonial-rating">★★★★★</div>
+            <p class="testimonial-text">"The Coffee Ritual gift set is a work of art. The brass scoop feels so premium and heavy, and the chocolate coffee blend is rich. Simply outstanding presentation!"</p>
+          </div>
+          <div class="testimonial-user">
+            <img src="assets/gourmet.png" alt="Elena R" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">Elena Rostova</h4>
+              <span class="testimonial-role">Coffee Enthusiast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials-dots" id="testimonials-dots">
+        <div class="testimonial-dot active" data-index="0"></div>
+        <div class="testimonial-dot" data-index="1"></div>
+        <div class="testimonial-dot" data-index="2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- NEWSLETTER --- -->
+  <section class="section-padding newsletter-section">
+    <div class="container newsletter-content reveal">
+      <span class="sub-title" style="color: var(--accent-color);">Bespoke Mailings</span>
+      <h2>Join the Circle of Giving</h2>
+      <p>Subscribe to receive curated monthly gift guides, early access to new artisanal collections, and special event invitations.</p>
+      
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Your email address" required aria-label="Email Address">
+        <button type="submit" class="newsletter-submit-btn">
+          Subscribe
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer class="site-footer">
+    <div class="container footer-columns">
+      <div class="footer-col footer-col-about">
+        <h4 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--accent-color);">AuraGifts</h4>
+        <p>Creating luxury gifting rituals and custom organic collections for birthdays, corporations, and life's quiet celebrations.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" aria-label="Pinterest">PIN</a>
+          <a href="#" class="social-link" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#collections">All Categories</a></li>
+          <li><a href="#products">Pre-Curated Sets</a></li>
+          <li><a href="#builder">Bespoke Customizer</a></li>
+          <li><a href="#story">Craft & Sourcing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Service & Help</h4>
+        <ul class="footer-links">
+          <li><a href="#">Corporate Gifting</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter-box">
+        <h4>Visit Our Boutique</h4>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <span>📍</span>
+            <p>104 Orchard St, Lower East Side<br>New York, NY 10002</p>
+          </div>
+          <div class="contact-info-item">
+            <span>✉</span>
+            <p>hello@auragifts.co</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraGifts Inc. All rights reserved. Created with absolute attention to detail.</p>
+      <div class="payment-methods">
+        <!-- Simulated cards -->
+        <span>VISA</span> | <span>AMEX</span> | <span>MASTERCARD</span> | <span>APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- SIDE CART DRAWER --- -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Gift Cart</h3>
+      <button class="btn-close-drawer" id="btn-close-cart" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-drawer-body">
+      <!-- Injected Dynamically by JS. Default fallback: -->
+      <div class="cart-empty-message" id="cart-empty-msg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <p>Your gift bag is currently empty.<br>Start adding hand-selected items!</p>
+      </div>
+      
+      <div class="cart-items-list" id="cart-items-list"></div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Wrapping & Card</span>
+        <span style="color: var(--accent-color); font-weight: 500;">Complementary</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Shipping Estimate</span>
+        <span style="color: var(--accent-color); font-weight: 500;">Calculated at Next Step</span>
+      </div>
+      <div class="cart-summary-line cart-summary-total">
+        <span>Subtotal</span>
+        <span id="cart-total-price">₹0.00</span>
+      </div>
+      <button class="btn btn-primary btn-checkout" id="btn-checkout">
+        Simulate Order Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- --- DYNAMIC QUICK VIEW MODAL --- -->
+  <div class="modal-overlay" id="quickview-overlay">
+    <div class="quickview-modal-container">
+      <button class="qv-close-btn-absolute" id="btn-close-qv" aria-label="Close modal">&times;</button>
+      
+      <div class="qv-img-wrapper">
+        <img id="qv-modal-img" src="" alt="">
+      </div>
+
+      <div class="qv-content">
+        <span class="qv-category" id="qv-modal-category">WELLNESS SET</span>
+        <h3 class="qv-title" id="qv-modal-title">Name</h3>
+        <div class="qv-rating">★★★★★</div>
+        <div class="qv-price" id="qv-modal-price">₹00.00</div>
+        <p class="qv-description" id="qv-modal-desc">Description text goes here.</p>
+        
+        <div class="qv-actions">
+          <button class="btn btn-primary" id="btn-qv-add-cart">Add to Gift Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- DYNAMIC GIFT FINDER QUIZ MODAL --- -->
+  <div class="modal-overlay" id="quiz-overlay">
+    <div class="quiz-modal-container">
+      <div class="quiz-header">
+        <h3>AuraGifts Finder</h3>
+        <p style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 0.05em;">Curating your selection...</p>
+        <button class="modal-close-btn" id="btn-close-quiz" aria-label="Close quiz">&times;</button>
+        <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-body">
+        
+        <!-- QUIZ STEP 1: Recipient -->
+        <div class="quiz-question-step active" data-quiz-step="1">
+          <h4 class="quiz-question-title">Who is this beautiful gift for?</h4>
+          <div class="quiz-answers-grid">
+            <div class="quiz-answer-card" data-quiz-key="recipient" data-quiz-value="her">
+              <span class="quiz-answer-icon">🌸</span>
+              <span class="quiz-answer-text">For Her</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="recipient" data-quiz-value="him">
+              <span class="quiz-answer-icon">💼</span>
+              <span class="quiz-answer-text">For Him</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="recipient" data-quiz-value="corporate">
+              <span class="quiz-answer-icon">🤝</span>
+              <span class="quiz-answer-text">Colleague / Client</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="recipient" data-quiz-value="anyone">
+              <span class="quiz-answer-icon">✨</span>
+              <span class="quiz-answer-text">A Dear Friend</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ STEP 2: Occasion -->
+        <div class="quiz-question-step" data-quiz-step="2">
+          <h4 class="quiz-question-title">What occasion are we celebrating?</h4>
+          <div class="quiz-answers-grid">
+            <div class="quiz-answer-card" data-quiz-key="occasion" data-quiz-value="birthday">
+              <span class="quiz-answer-icon">🎂</span>
+              <span class="quiz-answer-text">Birthday</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="occasion" data-quiz-value="anniversary">
+              <span class="quiz-answer-icon">🥂</span>
+              <span class="quiz-answer-text">Anniversary</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="occasion" data-quiz-value="thank-you">
+              <span class="quiz-answer-icon">🙏</span>
+              <span class="quiz-answer-text">Thank You / Appreciation</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="occasion" data-quiz-value="congrats">
+              <span class="quiz-answer-icon">🎉</span>
+              <span class="quiz-answer-text">Congratulations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ STEP 3: Vibe -->
+        <div class="quiz-question-step" data-quiz-step="3">
+          <h4 class="quiz-question-title">What is their personal vibe?</h4>
+          <div class="quiz-answers-grid">
+            <div class="quiz-answer-card" data-quiz-key="vibe" data-quiz-value="wellness">
+              <span class="quiz-answer-icon">🧘</span>
+              <span class="quiz-answer-text">Spa & Relaxation</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="vibe" data-quiz-value="gourmet">
+              <span class="quiz-answer-icon">☕</span>
+              <span class="quiz-answer-text">Coffee & Treats</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="vibe" data-quiz-value="stationery">
+              <span class="quiz-answer-icon">✍</span>
+              <span class="quiz-answer-text">Creative Stationery</span>
+            </div>
+            <div class="quiz-answer-card" data-quiz-key="vibe" data-quiz-value="corporate">
+              <span class="quiz-answer-icon">🖋</span>
+              <span class="quiz-answer-text">Executive Sleek</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ STEP 4: Results Display -->
+        <div class="quiz-question-step" data-quiz-step="4" style="overflow-y: auto; max-height: 400px; padding-right: 5px;">
+          <h4 class="quiz-question-title">We found the perfect matches!</h4>
+          <div class="quiz-results-container">
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Based on your answers, these handpicked boxes fit perfectly.</p>
+            <div class="quiz-results-grid" id="quiz-results-grid">
+              <!-- Dynamically populated products -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-secondary" id="btn-quiz-prev" disabled>Back</button>
+        <button class="btn btn-primary" id="btn-quiz-next">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- SUCCESS MODAL OVERLAY --- -->
+  <div class="modal-overlay" id="success-overlay">
+    <div class="success-modal-container">
+      <div class="success-modal-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 class="success-title">Order Placed Successfully!</h3>
+      <p class="success-subtitle">Simulated Payment Received</p>
+      <div class="success-box-details">
+        <p>Your custom AuraGifts order is being carefully hand-wrapped with silk ribbons and dried lavender by our wrapping specialists.</p>
+        <p class="success-order-id">Order ID: <span id="success-order-num">#AG-89472</span></p>
+      </div>
+      <button class="btn btn-primary btn-close-success" id="btn-close-success">Continue Exploring</button>
+    </div>
+  </div>
+
+  <!-- --- MOBILE DRAWER NAVIGATION --- -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <a href="#" class="logo">AuraGifts</a>
+        <button class="btn-close-drawer" id="mobile-nav-close" aria-label="Close mobile nav">&times;</button>
+      </div>
+      <div class="mobile-nav-body">
+        <a href="#collections" class="mobile-nav-link" id="mobile-link-collections">Collections</a>
+        <a href="#products" class="mobile-nav-link" id="mobile-link-products">Pre-curated Sets</a>
+        <a href="#builder" class="mobile-nav-link" id="mobile-link-builder">Bespoke Customizer</a>
+        <a href="#story" class="mobile-nav-link" id="mobile-link-story">Our Craftsmanship</a>
+        <a href="#testimonials" class="mobile-nav-link" id="mobile-link-testimonials">Customer Reviews</a>
+        
+        <button class="btn btn-primary" id="btn-mobile-quiz" style="margin-top: 2rem; width: 100%;">
+          Take Gift Finder Quiz
+        </button>
+      </div>
+      <div class="mobile-nav-footer">
+        <p>📍 104 Orchard St, New York, NY</p>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 0.5rem;">✉ hello@auragifts.co</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
